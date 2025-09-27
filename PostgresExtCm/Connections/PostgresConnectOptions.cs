@@ -5,7 +5,7 @@ namespace PostgresExtCm.Connections;
 
 public class PostgresConnectOptions : DbNpOnConnectOptions<PostgresDriver>
 {
-    public override bool IsValid()
+    public override bool IsValidWithConnect()
     {
         try
         {
@@ -19,7 +19,19 @@ public class PostgresConnectOptions : DbNpOnConnectOptions<PostgresDriver>
         {
             return false;
         }
+
         return base.IsValid();
     }
-}
 
+    public override bool IsValid(string? propertyName = null)
+    {
+        if (propertyName == null)
+            return true;
+        return propertyName switch
+        {
+            nameof(SetConnectionString) => !string.IsNullOrWhiteSpace(ConnectionString),
+            nameof(SetDatabaseName) => !string.IsNullOrWhiteSpace(DatabaseName),
+            _ => false
+        };
+    }
+}
