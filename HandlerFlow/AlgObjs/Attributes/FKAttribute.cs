@@ -11,7 +11,6 @@ public sealed class FkAttribute<T> : ForeignKeyAttribute where T : BaseCtrl
 
     public FkAttribute(string foreignKeyName) : base(foreignKeyName)
     {
-        // 1. Kiểm tra tên thuộc tính không được rỗng
         if (string.IsNullOrWhiteSpace(foreignKeyName))
             throw new ArgumentNullException(nameof(foreignKeyName));
         ForeignKeyName = foreignKeyName;
