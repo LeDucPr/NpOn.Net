@@ -13,12 +13,14 @@ public class AccountLoginInfoObject : BaseAccountObject
     [ProtoMember(5)] public required ELoginType LoginType { get; set; }
     [ProtoMember(6)] public string? FullName { get; set; }
     [ProtoMember(7)] public string? PhoneNumber { get; set; }
-    [ProtoMember(8)] public Guid? DeviceId { get; set; }
+    [ProtoMember(8)] public string? DeviceId { get; set; }
     // [ProtoMember(9)] public string? DeviceIdAsString { get; set; }
     [ProtoMember(10)] public string? Token { get; set; }
     [ProtoMember(11)] public string? RefreshToken { get; set; }
     [ProtoMember(12)] public DateTime? CreatedAt { get; set; }
     [ProtoMember(13)] public DateTime? UpdatedAt { get; set; }
+    [ProtoMember(14)] public required string SessionId { get; set; }
+    [ProtoMember(14)] public int MinuteExpire { get; set; }
 
     protected override void FieldMapper()
     {
