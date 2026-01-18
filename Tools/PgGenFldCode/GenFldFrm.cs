@@ -49,7 +49,7 @@ public partial class GenFldFrm : Form
         //         JOIN ques_srv_answer answer ON question.id = answer.ques_srv_question_id
         //         WHERE survey.id = @survey_id
         //     ";
-        // Analize(sql, "Server=localhost;Port=5432;Database=sample_db;User Id=postgres;Password=REDACTED_PASSWORD");
+        // Analize(sql, "Server=localhost;Port=5432;Database=postgres;User Id=postgres;Password=password");
     }
 
     private void LoadComboBoxItems()
